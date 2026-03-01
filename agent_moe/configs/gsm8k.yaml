@@ -1,0 +1,53 @@
+# Agent-MoE GSM8K Evaluation Configuration
+# Optimized settings for math problem solving
+
+max_steps: 5  # Math problems usually need fewer steps
+
+llm:
+  model_name: "gpt-5-mini"
+  temperature: 0.3  # Lower temperature for math
+  max_tokens: 1024
+
+embedder:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  max_seq_length: 512
+  device: "cpu"
+  max_trajectory_steps: 3
+  max_memory_items: 5
+  max_char_budget: 2000
+
+router:
+  num_experts: 8
+  embedding_dim: 384
+  top_k: 1
+  noise_std_init: 0.05
+  noise_enabled: true
+
+memory:
+  l1_capacity: 50
+  char_budget: 2000
+  item_budget: 10
+  enable_dedup: true
+
+expert:
+  max_reasoning_steps: 3
+  web_search_enabled: false
+  code_sandbox_enabled: true
+  code_sandbox_timeout: 15.0
+
+train:
+  mode: "offline_supervised"
+  learning_rate: 0.0001
+  batch_size: 32
+  num_epochs: 10
+  lambda_cost: 0.1
+  mu_verbosity: 0.02  # Higher penalty for verbose answers
+  seed: 42
+
+eval:
+  dataset_name: "gsm8k"
+  split: "test"
+  num_samples: 100  # Evaluate on 100 samples by default
+  cache_results: true
+  deterministic: true
+  seed: 42

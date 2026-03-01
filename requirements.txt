@@ -1,0 +1,21 @@
+# Agent-MoE Requirements
+# =======================
+
+# Core dependencies
+torch>=2.0.0
+sentence-transformers>=2.2.0
+httpx>=0.24.0
+pyyaml>=6.0
+
+# Evaluation datasets
+datasets>=2.14.0
+
+# Optional: CUDA support (uncomment if needed)
+# torch>=2.0.0+cu118
+
+# Development dependencies (optional)
+# pytest>=7.0.0
+# pytest-asyncio>=0.21.0
+# black>=23.0.0
+# mypy>=1.0.0
+# ruff>=0.0.270

@@ -1,0 +1,79 @@
+# Agent-MoE Default Configuration
+# This is the V0 MVP default configuration
+
+# Maximum steps per task
+max_steps: 10
+
+# LLM Configuration
+llm:
+  model_name: "gpt-5-mini"  # Default model (configurable via env)
+  api_base: null  # Uses OPENAI_API_BASE env var if null
+  temperature: 0.7
+  max_tokens: 2048
+  timeout: 60.0
+  retry_attempts: 3
+
+# State Embedder Configuration
+embedder:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  max_seq_length: 512
+  device: "cpu"
+  cache_dir: ".cache/embeddings"
+  max_trajectory_steps: 5
+  max_memory_items: 10
+  max_char_budget: 4000
+
+# Router Configuration
+router:
+  num_experts: 8
+  embedding_dim: 384  # Matches all-MiniLM-L6-v2
+  top_k: 1  # Single expert selection by default
+  noise_std_init: 0.1
+  noise_enabled: true
+  load_balance_weight: 0.01
+  entropy_reg_weight: 0.001
+
+# Memory Configuration (Plan A)
+memory:
+  l1_capacity: 100
+  l1_default_ttl: null  # No expiry by default
+  l2_trigger_threshold: 50
+  char_budget: 4000
+  item_budget: 20
+  compression_target_chars: 1000
+  enable_dedup: true
+  importance_decay: 0.95
+  retrieval_top_k: 10
+
+# Expert Configuration
+expert:
+  max_reasoning_steps: 5
+  web_search_enabled: false  # Disabled in V0
+  code_sandbox_enabled: true
+  code_sandbox_timeout: 30.0
+  debate_num_rounds: 2
+  ensemble_size: 3
+
+# Training Configuration
+train:
+  mode: "offline_supervised"  # Default training mode
+  learning_rate: 0.0001
+  batch_size: 32
+  num_epochs: 10
+  lambda_cost: 0.1  # Cost penalty coefficient
+  mu_verbosity: 0.01  # Verbosity penalty coefficient
+  early_exit_bonus: 0.1
+  soft_labels: true  # Use top-2 soft labels
+  gradient_clip: 1.0
+  seed: 42
+
+# Evaluation Configuration
+eval:
+  dataset_name: "gsm8k"
+  split: "test"
+  num_samples: null  # All samples if null
+  batch_size: 10
+  concurrency_limit: 5
+  cache_results: true
+  deterministic: true
+  seed: 42
